@@ -20,6 +20,12 @@
 .court-art{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;mix-blend-mode:screen;opacity:.92;filter:contrast(1.08) saturate(.96) brightness(.92)}
 .court-crop:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(23,17,13,.01) 0%,rgba(23,17,13,0) 78%,rgba(23,17,13,.12) 94%,rgba(23,17,13,.34) 100%);mix-blend-mode:multiply}
 .court-link{position:absolute;z-index:5;top:14%;bottom:1%;display:block;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.court-link.single{left:0;width:50%}.court-link.doubles{right:0;width:50%}.court-link:focus-visible{outline:3px solid var(--gold);outline-offset:-5px}
+.court-crop.is-animated{aspect-ratio:507/337;background:#080604}
+.court-crop.is-animated .court-art{mix-blend-mode:normal;opacity:1;filter:none}
+.court-crop.is-animated:after{display:none}
+.court-crop.is-animated .court-link{top:86.05%;bottom:auto;width:30%;height:max(12.5%,24px);transform:translateY(-50%);border-radius:999px}
+.court-crop.is-animated .court-link.single{left:6.3%}
+.court-crop.is-animated .court-link.doubles{right:6.7%}
 .court-transition{height:46px;margin-top:-12px;position:relative;z-index:6;pointer-events:none;background:linear-gradient(180deg,rgba(23,17,13,0),rgba(23,17,13,.30) 52%,#17110d 100%)}
 .hero.integrated-hero{padding-top:8px!important}
 .hero.integrated-hero>h1{display:none}
@@ -91,8 +97,10 @@
 <section class="hero-court-wrap" aria-label="Escolha a modalidade">
   <div class="hero-kicker">Segunda Sagrada · Temporada 2026</div>
   <div class="court-portal">
-    <div class="court-crop">
-      <img class="court-art" src="./assets/segunda-sagrada-geral.webp?v=20261118" alt="Segunda Sagrada — Simples e Duplas">
+    <div class="court-crop is-animated">
+      <img class="court-art" src="./assets/segunda-sagrada-geral.gif"
+           onerror="this.onerror=null;this.parentElement.classList.remove('is-animated');this.src='./assets/segunda-sagrada-geral.webp?v=20261118'"
+           alt="Segunda Sagrada — Simples e Duplas">
       <a class="court-link single" href="./index.html" aria-label="Entrar no Simples"></a>
       <a class="court-link doubles" href="./duplas.html" aria-label="Entrar no Duplas"></a>
     </div>
